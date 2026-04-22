@@ -1,0 +1,47 @@
+:root {
+	/* Colors */
+	--white-color: #ffffff;
+	--gray-color: #94a3b8;
+	--accent-color: #ff2a2a;
+	--bg-color: #2b474b;
+	
+	/* Overlays & Gradients */
+	--dark-overlay: rgba(0, 0, 0, 0.85);
+	--mobile-nav-bg: linear-gradient(135deg, rgba(20, 20, 22, 0.85) 0%, rgba(10, 10, 12, 0.95) 100%);
+
+	/* Layout & Core */
+	--index: calc(1vw + 1vh);
+	--transition: 0.3s ease-in-out;
+	--transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	--transition-slow: 1s ease;
+
+	/* Glassmorphism Unified Design System */
+	--glass-bg: rgba(255, 255, 255, 0.15);
+	--glass-border: rgba(255, 255, 255, 0.3);
+	--glass-border-light: rgba(255, 255, 255, 0.1);
+	--glass-border-top: rgba(255, 255, 255, 0.2);
+	--glass-blur: blur(25px);
+	
+	/* Shadows */
+	--glass-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+	--glass-shadow-large: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+	--text-shadow-glow: 0 0 10px rgba(255, 42, 42, 0.4);
+	--text-shadow-letter: 25px 0 35px rgba(0, 0, 0, 0.4);
+	
+	/* Hover States */
+	--glass-hover-bg: rgba(255, 42, 42, 0.75);
+	--glass-hover-border: var(--accent-color);
+	--glass-hover-shadow: 0 0 15px rgba(255, 42, 42, 0.6);
+
+	/* Unified Sizing & Typography */
+	--ui-font-size: 0.75em;
+	--ui-font-weight: 700;
+	--ui-letter-spacing: 0.15em;
+	--ui-padding: 1.2em 2.5em;
+	--ui-min-width: 200px;
+	
+	/* Border Radii */
+	--ui-radius: 4em;
+	--ui-radius-medium: 12px;
+	--ui-radius-large: 24px;
+}

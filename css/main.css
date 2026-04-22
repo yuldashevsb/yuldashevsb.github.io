@@ -1,0 +1,554 @@
+@import '../libs/btn/anim-menu-btn.css';
+@import '../css/vars.css';
+@import '../css/grid.css';
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+@font-face {
+	font-family: montserrat-g;
+	src: url(../fonts/Montserrat-Regular.woff2);
+}
+
+@font-face {
+	font-family: montserrat-g;
+	src: url(../fonts/Montserrat-SemiBold.woff2);
+	font-weight: 600;
+}
+
+@font-face {
+	font-family: montserrat-g;
+	src: url(../fonts/Montserrat-Bold.woff2);
+	font-weight: 700;
+}
+
+@font-face {
+	font-family: montserrat-g;
+	src: url(../fonts/Montserrat-Black.woff2);
+	font-weight: 900;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html,
+body {
+	height: 100%;
+	background-color: var(--bg-color);
+	color: var(--white-color);
+}
+
+body {
+	font-size: 16px;
+	font-family: montserrat-g, sans-serif;
+}
+
+/* ==========================================================================
+   Slider
+   ========================================================================== */
+
+.slider {
+	height: 100%;
+}
+
+.slider__layer {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	will-change: transform;
+}
+
+.slider__layer::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--dark-overlay);
+	z-index: 1;
+}
+
+.slider__item {
+	overflow: hidden;
+	transform: scale(1.25) !important;
+	transition: 2s ease !important;
+	will-change: transform;
+}
+
+.slider__item:not(.swiper-slide-active) {
+	transform: scale(1) !important;
+}
+
+.slider-ui {
+	position: absolute;
+	z-index: 10;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* ==========================================================================
+   Header / Top Bar
+   ========================================================================== */
+
+.top-line {
+	padding: 3.2em 0;
+}
+
+.logo-text {
+	display: block;
+	font-weight: 900;
+	font-size: 1.2em;
+	color: var(--white-color);
+	text-decoration: none;
+	letter-spacing: var(--ui-letter-spacing);
+	text-shadow: var(--text-shadow-glow);
+	position: relative;
+	z-index: 100;
+	margin-left: 1em;
+}
+
+.header-wrapper {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.header-bottom {
+	min-height: 120px;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.main-menu li {
+	list-style-type: none;
+	display: inline-block;
+}
+
+.main-menu li > * {
+	color: var(--gray-color);
+	text-transform: uppercase;
+	font-weight: var(--ui-font-weight);
+	text-decoration: none;
+	font-size: var(--ui-font-size);
+	letter-spacing: var(--ui-letter-spacing);
+	position: relative;
+	transition: color var(--transition);
+}
+
+.main-menu li.active > *,
+.main-menu li:hover > * {
+	color: var(--white-color);
+}
+
+.main-menu li > *::before,
+.main-menu li > *::after {
+	content: '';
+	display: inline-block;
+	height: 2px;
+	background-color: var(--accent-color);
+	width: 11.25px;
+	vertical-align: middle;
+	top: -1px;
+	left: -1.5px;
+	position: relative;
+	border-radius: 10em;
+	margin: 0 7.25px;
+	opacity: 0;
+	transform: scaleX(0);
+	transition: opacity var(--transition), transform var(--transition);
+}
+
+.main-menu li.active > *::before,
+.main-menu li:hover > *::before,
+.main-menu li.active > *::after,
+.main-menu li:hover > *::after {
+	opacity: 1;
+	transform: scaleX(1);
+}
+
+.submenu {
+	--anim-menu-btn-color: var(--white-color);
+	--anim-menu-btn-gap: 6px;
+	--anim-menu-btn-width: 22px;
+	--anim-menu-btn-icon-stroke: 3px;
+	position: relative;
+	z-index: 100;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	box-shadow: var(--glass-shadow);
+	transition: transform var(--transition-bounce), 
+				background-color var(--transition), 
+				box-shadow var(--transition), 
+				border-color var(--transition);
+	cursor: pointer;
+	padding: 0;
+	outline: none;
+}
+
+.submenu:hover {
+	transform: translateY(-2px) scale(1.05);
+	background-color: var(--glass-hover-bg);
+	border-color: var(--glass-hover-border);
+	box-shadow: var(--glass-hover-shadow);
+}
+
+.submenu:active {
+	transform: translateY(1px) scale(0.95);
+}
+
+.submenu.anim-menu-btn--state-b {
+	background-color: var(--glass-hover-bg);
+	border-color: var(--glass-hover-border);
+	box-shadow: var(--glass-hover-shadow);
+	--anim-menu-btn-color: var(--white-color);
+	transform: scale(1.05);
+}
+
+
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.button {
+	display: inline-block;
+	padding: var(--ui-padding);
+	min-width: var(--ui-min-width);
+	text-align: center;
+	border-radius: var(--ui-radius);
+	font-weight: var(--ui-font-weight);
+	text-decoration: none;
+	letter-spacing: var(--ui-letter-spacing);
+	text-transform: uppercase;
+	font-size: var(--ui-font-size);
+	cursor: pointer;
+	flex-shrink: 0;
+	-webkit-transform: translate3d(0,0,0);
+	transform: translate3d(0,0,0);
+	transition: all var(--transition);
+	background-color: var(--glass-bg);
+	color: var(--white-color);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	box-shadow: var(--glass-shadow);
+}
+
+.button:hover {
+	background-color: var(--glass-hover-bg);
+	color: var(--white-color);
+	border-color: var(--glass-hover-border);
+	box-shadow: var(--glass-hover-shadow);
+}
+
+.button--main {
+	margin-top: 1.5em;
+}
+
+.contact-buttons {
+	display: flex;
+	gap: 1em;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin-top: 1.5em;
+}
+
+@media (max-width: 576px) {
+	.contact-buttons {
+		flex-direction: column;
+		align-items: center;
+	}
+	.contact-buttons .button {
+		width: 100%;
+		max-width: 280px;
+	}
+}
+
+/* ==========================================================================
+   CV Dropdown
+   ========================================================================== */
+
+.cv-dropdown {
+	position: relative;
+	display: inline-block;
+	margin-top: 1.5em;
+}
+
+.cv-dropdown .button--main {
+	margin-top: 0;
+}
+
+.cv-dropdown-content {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 50%;
+	transform: translateX(-50%) translateY(-10px);
+	background-color: var(--glass-bg);
+	min-width: var(--ui-min-width);
+	border-radius: var(--ui-radius-medium);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	box-shadow: var(--glass-shadow);
+	opacity: 0;
+	visibility: hidden;
+	transition: all var(--transition);
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	padding: 0.5em 0;
+	overflow: hidden;
+}
+
+.cv-dropdown.active .cv-dropdown-content {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(-50%) translateY(0);
+}
+
+.cv-dropdown-link {
+	color: var(--white-color);
+	padding: 0.8em 1.5em;
+	text-decoration: none;
+	display: block;
+	font-weight: var(--ui-font-weight);
+	font-size: var(--ui-font-size);
+	text-transform: uppercase;
+	letter-spacing: var(--ui-letter-spacing);
+	transition: background-color var(--transition), color var(--transition);
+}
+
+.cv-dropdown-link:hover {
+	background-color: var(--glass-hover-bg);
+	color: var(--white-color);
+}
+
+/* ==========================================================================
+   Slide Content & Animations
+   ========================================================================== */
+
+.header-content {
+	flex: 1;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	line-height: 1;
+	flex-direction: column;
+}
+
+.header-content__slide {
+	position: absolute;
+	width: 100%;
+}
+
+.header-content h1 {
+	font-size: calc(var(--index) * 11.95);
+	text-transform: uppercase;
+	font-weight: 900;
+}
+
+.header-content p {
+	max-width: 560px;
+	font-weight: 600;
+	line-height: 1.4;
+	display: inline-block;
+}
+
+/* Letter animation */
+.letters .letter {
+	display: inline-block;
+	text-shadow: var(--text-shadow-letter);
+	position: relative;
+	margin-left: -0.22em;
+	right: -0.22em;
+	opacity: 0;
+	transform: translateY(-5em);
+	transition: opacity var(--transition), transform var(--transition);
+	will-change: transform, opacity;
+}
+
+.header-content__slide.active .letter {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.header-content__slide.active + * .letter {
+	transform: translateY(5em);
+}
+
+/* Info block animation */
+.header-content__info {
+	transform: translateY(-18em);
+	position: relative;
+	opacity: 0;
+	transition: opacity 1s ease, transform 1.25s ease;
+	will-change: transform, opacity;
+}
+
+.header-content__slide.active .header-content__info {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.header-content__slide:has(* + .active .header-content__info),
+.header-content__slide.active + * .header-content__info {
+	transform: translateY(18em);
+}
+
+/* ==========================================================================
+   Pointer Events
+   ========================================================================== */
+
+.logo-text,
+.main-menu,
+.button,
+.submenu,
+.cv-dropdown {
+	pointer-events: auto;
+}
+
+/* ==========================================================================
+   Mobile Navigation
+   ========================================================================== */
+
+.mobile-nav {
+	position: fixed;
+	top: 90px;
+	left: 5%;
+	width: 90%;
+	height: auto;
+	background: var(--mobile-nav-bg);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	border: 1px solid var(--glass-border-light);
+	border-top: 1px solid var(--glass-border-top);
+	border-radius: var(--ui-radius-large);
+	z-index: 98;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 2.5em 1.5em;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(-20px) scale(0.95);
+	transition: opacity var(--transition), transform var(--transition-bounce);
+	box-shadow: var(--glass-shadow-large);
+}
+
+.mobile-nav.open {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	pointer-events: auto;
+}
+
+.mobile-nav nav {
+	width: 100%;
+}
+
+.mobile-nav ul {
+	list-style: none;
+	text-align: center;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.2em;
+}
+
+.mobile-nav li {
+	margin: 0;
+	width: 100%;
+}
+
+.mobile-nav a {
+	color: var(--white-color);
+	font-size: var(--ui-font-size);
+	text-decoration: none;
+	font-weight: var(--ui-font-weight);
+	text-transform: uppercase;
+	letter-spacing: var(--ui-letter-spacing);
+	transition: all var(--transition);
+	display: inline-block;
+	min-width: var(--ui-min-width);
+	padding: var(--ui-padding);
+	border-radius: var(--ui-radius);
+	background-color: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	box-shadow: var(--glass-shadow);
+}
+
+.mobile-nav a:hover,
+.mobile-nav a:active {
+	background-color: var(--glass-hover-bg);
+	border-color: var(--glass-hover-border);
+	color: var(--white-color);
+	box-shadow: var(--glass-hover-shadow);
+	transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 769px) {
+	.submenu {
+		display: none !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.header-content h1 {
+		font-size: calc(var(--index) * 6);
+	}
+
+	.header-content p {
+		font-size: 0.85em;
+		padding: 0 1em;
+	}
+
+	.top-line {
+		padding: 1.5em 0;
+	}
+
+	.logo-text {
+		font-size: 1.1em;
+	}
+
+	.main-menu {
+		display: none;
+	}
+
+	.header-content__info {
+		transform: translateY(-12em);
+	}
+
+	.header-content__slide:has(* + .active .header-content__info),
+	.header-content__slide.active + * .header-content__info {
+		transform: translateY(12em);
+	}
+}
